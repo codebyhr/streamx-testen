@@ -1547,6 +1547,45 @@ function renderCatalog() {
   }
   filterVideos();
 }
+function updateHomeHero() {
+  const kicker = homePage.querySelector(".hero-kicker");
+  const heading = homePage.querySelector("h1");
+  const description = homePage.querySelector("p:not(.hero-kicker)");
+
+  const films = videoCards.filter(({ video }) => video.media_type === "film");
+  const newestFilm = films.at(-1)?.video;
+
+  if (currentUser && newestFilm) {
+    if (kicker) kicker.textContent = translate("Nieuw op StreamX");
+    if (heading) heading.textContent = newestFilm.title;
+    if (description) {
+      description.textContent =
+        newestFilm.description || translate("Bekijk nu de nieuwste toevoeging.");
+    }
+    heroActionButton.textContent = translate("▶ Nu bekijken");
+    heroActionButton.dataset.featuredVideoId = newestFilm.id;
+
+    const bgImage = newestFilm.backdrop_url || newestFilm.poster_url;
+    if (bgImage) {
+      homePage.style.backgroundImage = `linear-gradient(to top, #141414 10%, rgba(20, 20, 20, 0.55) 60%, rgba(20, 20, 20, 0.85) 100%), url("${bgImage}")`;
+      homePage.style.backgroundSize = "cover";
+      homePage.style.backgroundPosition = "center";
+    }
+  } else {
+    if (kicker) kicker.textContent = translate("FILMS EN SERIES STREAMEN");
+    if (heading) heading.textContent = translate("Jouw volgende favoriet begint hier.");
+    if (description) {
+      description.textContent = translate(
+        "Ontdek het aanbod zonder account. Log in om films en series online af te spelen en verder te kijken."
+      );
+    }
+    heroActionButton.textContent = translate(
+      currentUser ? "Naar mijn aanbod" : "Films ontdekken"
+    );
+    delete heroActionButton.dataset.featuredVideoId;
+    homePage.style.backgroundImage = "";
+  }
+}
 
 function navigateToSeries(seriesId) {
   const nextHash = `#series/${encodeURIComponent(seriesId)}`;
@@ -1813,9 +1852,11 @@ function renderPageRoute() {
   if (catalogMode !== nextMode) searchInput.value = "";
   catalogMode = nextMode;
   renderCatalog();
-  homePage.hidden = isCatalogPage || Boolean(currentUser);
+  updateHomeHero();
+  homePage.hidden = isCatalogPage;
   videosPage.hidden = false;
   watchGate.hidden = isCatalogPage || Boolean(currentUser);
+
 
   const activeNav = isCatalogPage
     ? catalogMode
@@ -2527,12 +2568,18 @@ document
   });
 
 heroActionButton.addEventListener("click", () => {
+  const featuredId = heroActionButton.dataset.featuredVideoId;
+  if (featuredId) {
+    navigateToVideo(featuredId);
+    return;
+  }
   if (window.location.hash === "#films") {
     videosPage.scrollIntoView({ behavior: "smooth" });
   } else {
     window.location.hash = "#films";
   }
 });
+
 gateLoginButton.addEventListener("click", openAccountPanel);
 watchlistNavLink.addEventListener("click", (event) => {
   if (!currentUser) {
