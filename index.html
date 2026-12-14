@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Streamx - Discover Movies and TV Series</title>
+    <meta name="theme-color" content="#100817" />
+    <meta
+      name="description"
+      content="Discover a world of entertainment with Streamx! Explore movies and TV series, discover new favorites, and enjoy a modern streaming experience with a clean design and easy navigation. Your next entertainment experience starts here. Welcome to Streamx!"
+    />
+    <link rel="canonical" href="https://codebyhr.github.io/Streamx/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Streamx" />
+    <meta
+      property="og:title"
+      content="Streamx - Discover Movies and TV Series"
+    />
+    <meta
+      property="og:description"
+      content="Discover movies and TV series on Streamx. Explore the collection, create an account, and enjoy your entertainment experience."
+    />
+    <meta property="og:url" content="https://codebyhr.github.io/Streamx/" />
+    <meta
+      property="og:image"
+      content="https://codebyhr.github.io/Streamx/icon-512.png?v=4"
+    />
+    <meta property="og:image:alt" content="Streamx-logo" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Streamx - Discover Movies and TV Series"
+    />
+    <meta
+      name="twitter:description"
+      content="Discover a world of entertainment with Streamx! Explore movies and TV series, discover new favorites, and enjoy a modern streaming experience with a clean design and easy navigation. Your next entertainment experience starts here. Welcome to Streamx!"
+    />
+    <meta
+      name="twitter:image"
+      content="https://codebyhr.github.io/Streamx/icon-512.png?v=4"
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="./icon-512.png?v=4"
+    />
+    <link rel="apple-touch-icon" href="./icon-512.png?v=4" />
+    <link rel="stylesheet" href="./streamx.css?v=3.4" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="Streamx home">
+        <img src="icon-512.png?v=4" alt="" />
+        <span class="brand-name">STREAM<span>X</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Hoofdnavigatie">
+        <a class="nav-link is-active" href="#home" aria-current="page">Home</a>
+        <a class="nav-link" id="films-nav-link" href="#films"> Films </a>
+        <a class="nav-link" id="series-nav-link" href="#series"> Series </a>
+        <a class="nav-link" id="watchlist-nav-link" href="#my-list" hidden>
+          Mijn lijst
+        </a>
+      </nav>
+      <div class="header-account">
+        <div id="account-info-bar" class="account-info-bar" hidden>
+          <span class="account-info-name" id="account-info-name"></span>
+          <span class="account-info-email" id="account-info-email"></span>
+        </div>
+        <label class="visually-hidden" for="language-select"
+          >Taal / Language / Langue</label
+        >
+        <select
+          id="language-select"
+          class="language-selector"
+          aria-label="Taal"
+          title="Taal wijzigen"
+        >
+          <option value="nl">Nederlands</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+        </select>
+        <details id="account-panel" class="account-panel">
+          <summary id="account-summary">Inloggen</summary>
+          <div class="account-content">
+            <div class="account-fields">
+              <input
+                id="account-name"
+                type="text"
+                maxlength="40"
+                autocomplete="nickname"
+                placeholder="Weergavenaam (bij account maken)"
+                aria-label="Weergavenaam"
+              />
+              <input
+                id="account-email"
+                type="email"
+                autocomplete="email"
+                placeholder="E-mailadres"
+                aria-label="E-mailadres"
+                required
+              />
+              <input
+                id="account-password"
+                type="password"
+                minlength="8"
+                autocomplete="current-password"
+                placeholder="Wachtwoord (minimaal 8 tekens)"
+                aria-label="Wachtwoord"
+                required
+              />
+            </div>
+            <div class="account-controls">
+              <button id="sign-in-button" type="button">Inloggen</button>
+              <button
+                id="sign-up-button"
+                class="secondary-button"
+                type="button"
+              >
+                Account maken
+              </button>
+              <button id="new-recovery-code-button" type="button" hidden>
+                Herstelcode maken
+              </button>
+              <button
+                id="sign-out-button"
+                class="secondary-button"
+                type="button"
+                hidden
+              >
+                Uitloggen
+              </button>
+            </div>
+            <section
+              id="recovery-code-result"
+              class="recovery-panel"
+              hidden
+              aria-live="polite"
+            >
+              <strong>Bewaar deze herstelcode op een veilige plek</strong>
+              <p>
+                Je ziet hem maar één keer. Hij verloopt na één jaar en wordt
+                ongeldig zodra je hem gebruikt.
+              </p>
+              <code id="recovery-code" class="recovery-code"></code>
+              <button id="copy-recovery-code" type="button">
+                Code kopiëren
+              </button>
+            </section>
+            <form id="password-recovery-form" class="recovery-panel">
+              <strong>Wachtwoord vergeten?</strong>
+              <input
+                id="recovery-email"
+                type="email"
+                autocomplete="email"
+                placeholder="E-mailadres"
+                aria-label="E-mailadres voor herstel"
+                required
+              />
+              <input
+                id="recovery-token"
+                type="text"
+                autocomplete="one-time-code"
+                placeholder="Eenmalige herstelcode"
+                aria-label="Eenmalige herstelcode"
+                required
+              />
+              <input
+                id="recovery-new-password"
+                type="password"
+                minlength="8"
+                autocomplete="new-password"
+                placeholder="Nieuw wachtwoord (minimaal 8 tekens)"
+                aria-label="Nieuw wachtwoord"
+                required
+              />
+              <button id="reset-password-button" type="submit">
+                Wachtwoord herstellen
+              </button>
+            </form>
+            <p
+              id="account-status"
+              class="account-status"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </div>
+        </details>
+      </div>
+    </header>
+    <main>
+      <section id="home" class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="hero-kicker">Films en series streamen</p>
+          <h1 id="hero-title">
+            Jouw volgende <span>favoriet</span> begint hier.
+          </h1>
+          <p class="hero-copy">
+            Ontdek het aanbod zonder account. Log in om films en series online
+            af te spelen en verder te kijken.
+          </p>
+          <div class="hero-actions">
+            <button
+              id="hero-action-button"
+              class="primary-button"
+              type="button"
+            >
+              Films ontdekken
+            </button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="hero-art-orbit"></span>
+          <span class="hero-art-wordmark">STREAM<span>X</span></span>
+          <span class="hero-art-caption">JOUW KIJKWERELD</span>
+        </div>
+      </section>
+      <section
+        id="watch-gate"
+        class="watch-gate"
+        aria-labelledby="watch-gate-title"
+      >
+        <div>
+          <p class="hero-kicker">Kijk eerst rond</p>
+          <h2 id="watch-gate-title">Ontdek Streamx</h2>
+          <p class="watch-gate-copy">
+            Bekijk posters, titels en beschrijvingen zonder account. Log in of
+            maak gratis een account om video's af te spelen.
+          </p>
+        </div>
+        <button id="gate-login-button" class="primary-button" type="button">
+          Inloggen of account maken
+        </button>
+      </section>
+      <section id="videos-page" aria-label="Video's" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="hero-kicker">Nu voor jou</p>
+            <h2 id="catalog-heading">Ontdek video's</h2>
+          </div>
+          <div class="catalog-actions">
+            <p>Stream wanneer jij wilt.</p>
+            <button
+              id="add-video-button"
+              class="primary-button add-video-button"
+              type="button"
+              aria-label="Video toevoegen"
+              hidden
+            >
+              <span aria-hidden="true">＋</span> Video toevoegen
+            </button>
+          </div>
+        </div>
+        <form id="video-search" class="video-search" role="search">
+          <input
+            id="video-search-input"
+            type="search"
+            autocomplete="off"
+            placeholder="Zoek video's op titel..."
+            aria-label="Zoek video's op titel"
+            aria-controls="videos-list"
+          />
+          <button
+            id="clear-video-search"
+            type="button"
+            aria-label="Zoekopdracht wissen"
+            hidden
+          >
+            Wissen
+          </button>
+        </form>
+        <div class="video-carousel">
+          <button
+            id="previous-videos"
+            class="carousel-arrow carousel-arrow-previous"
+            type="button"
+            aria-label="Vorige video's"
+            aria-controls="videos-list"
+            hidden
+          >
+            <span aria-hidden="true">‹</span>
+          </button>
+          <div class="videos-list" id="videos-list"></div>
+          <button
+            id="next-videos"
+            class="carousel-arrow carousel-arrow-next"
+            type="button"
+            aria-label="Volgende video's"
+            aria-controls="videos-list"
+            hidden
+          >
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+        <p id="videos-search-empty" class="search-empty" hidden>
+          Geen video's gevonden.
+        </p>
+      </section>
+      <section
+        id="series-detail-page"
+        class="series-detail-page"
+        aria-labelledby="series-detail-title"
+        hidden
+      >
+        <div class="series-detail-hero">
+          <img
+            id="series-detail-poster"
+            class="series-detail-poster"
+            alt=""
+            hidden
+          />
+          <div class="series-detail-content">
+            <a id="series-detail-back" class="video-detail-back" href="#series">
+              <span aria-hidden="true">←</span> Terug naar series
+            </a>
+            <p class="hero-kicker">Streamx serie</p>
+            <h1 id="series-detail-title"></h1>
+            <p id="series-detail-description"></p>
+          </div>
+        </div>
+        <div
+          id="series-episodes-list"
+          class="series-episodes-list"
+          aria-label="Afleveringen"
+        ></div>
+      </section>
+      <section id="watchlist-page" aria-labelledby="watchlist-heading" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="hero-kicker">Bewaard voor later</p>
+            <h2 id="watchlist-heading">Mijn lijst</h2>
+          </div>
+        </div>
+        <div id="watchlist-list" class="videos-list watchlist-list"></div>
+        <p id="watchlist-empty" class="watchlist-empty">
+          Je lijst is nog leeg. Voeg video's toe met de knop “Mijn lijst”.
+        </p>
+      </section>
+      <section
+        id="video-detail-page"
+        class="video-detail-page"
+        aria-labelledby="video-detail-title"
+        hidden
+      >
+        <div class="video-detail-hero">
+          <img
+            id="video-detail-poster"
+            class="video-detail-poster"
+            alt=""
+            hidden
+          />
+          <div class="video-detail-content">
+            <a id="video-detail-back" class="video-detail-back" href="#films">
+              <span aria-hidden="true">←</span> Terug naar aanbod
+            </a>
+            <p class="hero-kicker">Streamx presenteert</p>
+            <h1 id="video-detail-title"></h1>
+            <div class="video-detail-meta">
+              <p id="video-detail-author" class="video-detail-author"></p>
+              <span
+                id="video-detail-age-rating"
+                class="video-age-rating"
+              ></span>
+            </div>
+            <p
+              id="video-detail-description"
+              class="video-detail-description"
+            ></p>
+            <div class="video-detail-actions">
+              <button
+                id="video-detail-watch"
+                class="primary-button video-detail-watch"
+                type="button"
+              >
+                Afspelen
+              </button>
+              <button
+                id="video-detail-watchlist"
+                class="secondary-button video-detail-watchlist"
+                type="button"
+                aria-pressed="false"
+              >
+                ＋ Mijn lijst
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="video-detail-player" class="video-detail-player" hidden></div>
+        <section
+          class="video-related-section"
+          aria-labelledby="video-related-title"
+        >
+          <h2 id="video-related-title">Meer om te ontdekken</h2>
+          <div id="video-related-list" class="video-related-list"></div>
+        </section>
+      </section>
+      <dialog
+        id="add-video-dialog"
+        class="add-video-dialog"
+        aria-labelledby="add-video-title"
+      >
+        <form id="add-video-form" class="add-video-form">
+          <div class="add-video-heading">
+            <p class="hero-kicker">Alleen voor beheer</p>
+            <h2 id="add-video-title">Film of aflevering toevoegen</h2>
+            <p>
+              Plak de directe URL's. Streamx slaat alleen de links en gegevens
+              op.
+            </p>
+          </div>
+          <label for="new-content-type">Wat voeg je toe?</label>
+          <select id="new-content-type" name="media_type" required>
+            <option value="film" selected>Film</option>
+            <option value="episode">Aflevering van een serie</option>
+          </select>
+          <div
+            id="series-upload-fields"
+            class="upload-conditional-fields"
+            hidden
+          >
+            <label for="new-series-choice">Serie</label>
+            <select id="new-series-choice" name="series_id">
+              <option value="">Kies een serie</option>
+              <option value="__new__">＋ Nieuwe serie</option>
+            </select>
+            <label for="new-series-backdrop-url">
+              Brede serieafbeelding URL (optioneel)
+            </label>
+            <input
+              id="new-series-backdrop-url"
+              name="series_backdrop_url"
+              type="url"
+              inputmode="url"
+              autocomplete="url"
+              placeholder="https://github.com/.../releases/download/.../serie.webp"
+            />
+            <p class="upload-help">
+              Gebruik een brede afbeelding. Laat leeg om de huidige afbeelding
+              te behouden.
+            </p>
+            <div
+              id="new-series-metadata"
+              class="upload-conditional-fields"
+              hidden
+            >
+              <label for="new-series-title">Serienaam</label>
+              <input
+                id="new-series-title"
+                name="series_title"
+                type="text"
+                maxlength="120"
+                autocomplete="off"
+              />
+              <label for="new-series-description"
+                >Beschrijving van de serie</label
+              >
+              <textarea
+                id="new-series-description"
+                name="series_description"
+                maxlength="1000"
+                rows="3"
+              ></textarea>
+              <p class="upload-help">
+                De serieafbeelding en beschrijving zijn zichtbaar op de
+                seriepagina.
+              </p>
+            </div>
+            <div
+              id="episode-number-fields"
+              class="episode-number-fields"
+              hidden
+            >
+              <label for="new-season-number">Seizoen</label>
+              <input
+                id="new-season-number"
+                name="season_number"
+                type="number"
+                min="1"
+                max="999"
+                step="1"
+              />
+              <label for="new-episode-number">Aflevering</label>
+              <input
+                id="new-episode-number"
+                name="episode_number"
+                type="number"
+                min="1"
+                max="999"
+                step="1"
+              />
+            </div>
+          </div>
+          <label id="new-video-title-label" for="new-video-title"
+            >Filmtitel</label
+          >
+          <input
+            id="new-video-title"
+            name="title"
+            type="text"
+            maxlength="120"
+            autocomplete="off"
+            required
+          />
+          <label id="new-video-description-label" for="new-video-description">
+            Beschrijving
+          </label>
+          <textarea
+            id="new-video-description"
+            name="description"
+            maxlength="1000"
+            rows="4"
+            required
+          ></textarea>
+          <p class="upload-help">
+            Beschrijf kort waar de video over gaat (maximaal 1000 tekens).
+          </p>
+          <label for="new-video-age-rating">Leeftijdsclassificatie</label>
+          <select id="new-video-age-rating" name="age_rating" required>
+            <option value="" selected disabled>
+              Kies een leeftijdscategorie
+            </option>
+            <option value="AL">Alle leeftijden (AL)</option>
+            <option value="6">6+</option>
+            <option value="9">9+</option>
+            <option value="12">12+</option>
+            <option value="16">16+</option>
+            <option value="18">18+</option>
+          </select>
+          <p class="upload-help">Kies de aanbevolen minimumleeftijd.</p>
+          <label for="new-video-url"
+            >Directe MP4-link (GitHub Release URL)</label
+          >
+          <input
+            id="new-video-url"
+            name="video_url"
+            type="url"
+            inputmode="url"
+            autocomplete="url"
+            placeholder="https://github.com/.../releases/download/.../video.mp4"
+            required
+          />
+          <div id="video-poster-field" class="upload-conditional-fields">
+            <label id="new-video-poster-label" for="new-video-poster-url">
+              Poster-afbeelding URL (optioneel)
+            </label>
+            <input
+              id="new-video-poster-url"
+              name="poster_url"
+              type="url"
+              inputmode="url"
+              autocomplete="url"
+              placeholder="https://github.com/.../releases/download/.../poster.jpg"
+            />
+            <p id="new-video-poster-help" class="upload-help">
+              Plak een directe publieke JPG-, PNG- of WebP-link.
+            </p>
+          </div>
+          <div id="film-backdrop-field" class="upload-conditional-fields">
+            <label for="new-video-backdrop-url">
+              Brede achtergrondafbeelding URL (optioneel)
+            </label>
+            <input
+              id="new-video-backdrop-url"
+              name="backdrop_url"
+              type="url"
+              inputmode="url"
+              autocomplete="url"
+              placeholder="https://github.com/.../releases/download/.../film.webp"
+            />
+            <p class="upload-help">
+              Gebruik een brede afbeelding voor de filmdetailpagina; zonder deze
+              link wordt de poster gebruikt.
+            </p>
+          </div>
+          <p
+            id="video-save-status"
+            class="video-save-status"
+            role="status"
+            aria-live="polite"
+          ></p>
+          <div class="add-video-actions">
+            <button
+              id="cancel-add-video"
+              class="secondary-button"
+              type="button"
+            >
+              Annuleren
+            </button>
+            <button id="submit-add-video" class="primary-button" type="submit">
+              Toevoegen
+            </button>
+          </div>
+        </form>
+      </dialog>
+      <footer class="site-footer">
+        <button
+          id="install-app-button"
+          class="install-app-button"
+          type="button"
+          hidden
+        >
+          Installeer de app
+        </button>
+                </button>
+        <span>&copy; 2026 Streamx · Jouw kijkwereld, op jouw moment. · <a href="privacy.html">Privacy Policy</a></span>
+        <p id="footer-license"></p>
+      </footer>
+    </main>
+
+    <script src="./supabase-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./i18n.js?v=3.11" defer></script>
+    <script src="./app.js?v=3.12" defer></script>
+    <script src="tv-remote.js?v=3.3"></script>
+  </body>
+</html>
