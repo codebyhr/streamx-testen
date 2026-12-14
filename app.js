@@ -1547,7 +1547,7 @@ function renderCatalog() {
   }
   filterVideos();
 }
-function updateHomeHero() {
+
 function updateHomeHero() {
   const kicker = homePage.querySelector(".hero-kicker");
   const heading = homePage.querySelector("h1");
