@@ -811,13 +811,15 @@ function renderAccount(user) {
   watchGate.hidden = Boolean(user);
   watchlistNavLink.hidden = !user;
   videosPage.hidden = false;
+  homePage.hidden = Boolean(user);
   if (userChanged) {
     catalogLoadedFor = null;
     catalogLoadedAt = 0;
     videoDetailPage.hidden = true;
     seriesDetailPage.hidden = true;
     watchlistPage.hidden = true;
-    homePage.hidden = false;
+    homePage.hidden = Boolean(user);
+
     currentDetailVideo = null;
     watchlistVideoIds.clear();
     watchlistList.replaceChildren();
@@ -1811,9 +1813,10 @@ function renderPageRoute() {
   if (catalogMode !== nextMode) searchInput.value = "";
   catalogMode = nextMode;
   renderCatalog();
-  homePage.hidden = isCatalogPage;
+  homePage.hidden = isCatalogPage || Boolean(currentUser);
   videosPage.hidden = false;
   watchGate.hidden = isCatalogPage || Boolean(currentUser);
+
   const activeNav = isCatalogPage
     ? catalogMode
     : window.location.hash === "#home" || !window.location.hash
