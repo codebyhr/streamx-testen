@@ -1548,9 +1548,11 @@ function renderCatalog() {
   filterVideos();
 }
 function updateHomeHero() {
+function updateHomeHero() {
   const kicker = homePage.querySelector(".hero-kicker");
   const heading = homePage.querySelector("h1");
   const description = homePage.querySelector("p:not(.hero-kicker)");
+  const rightCard = homePage.children[1];
 
   const films = videoCards.filter(({ video }) => video.media_type === "film");
   const newestFilm = films.at(-1)?.video;
@@ -1564,6 +1566,7 @@ function updateHomeHero() {
     }
     heroActionButton.textContent = translate("▶ Nu bekijken");
     heroActionButton.dataset.featuredVideoId = newestFilm.id;
+    if (rightCard) rightCard.hidden = true;
 
     const bgImage = newestFilm.backdrop_url || newestFilm.poster_url;
     if (bgImage) {
@@ -1583,6 +1586,7 @@ function updateHomeHero() {
       currentUser ? "Naar mijn aanbod" : "Films ontdekken"
     );
     delete heroActionButton.dataset.featuredVideoId;
+    if (rightCard) rightCard.hidden = false;
     homePage.style.backgroundImage = "";
   }
 }
